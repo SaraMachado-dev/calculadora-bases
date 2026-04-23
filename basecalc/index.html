@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BaseCalc - Calculadora de Bases</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div class="header-content">
+        <span class="badge">Educação digital</span>
+        <h1>BaseCalc</h1>
+        <p>Converta e some valores entre binário, octal, decimal e hexadecimal de forma didática.</p>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="card conversion-card" aria-labelledby="conversion-title">
+        <div class="card-header">
+          <h2 id="conversion-title">Conversor de bases</h2>
+          <button id="toggle-steps" class="step-toggle" type="button" aria-pressed="false" aria-controls="step-details">Mostrar passo a passo</button>
+        </div>
+
+        <form id="conversion-form" class="grid-form" novalidate>
+          <fieldset class="fieldset-reset">
+            <legend class="sr-only">Inputs de conversão</legend>
+
+            <label for="input-number">Número</label>
+            <input id="input-number" type="text" inputmode="text" autocomplete="off" placeholder="Ex: 1010 ou 1A" aria-describedby="input-number-help" />
+            <p id="input-number-help" class="sr-only">Digite o número que você quer converter.</p>
+
+            <label for="input-base">Base de origem</label>
+            <select id="input-base" aria-label="Base de origem">
+              <option value="2">Binário (2)</option>
+              <option value="8">Octal (8)</option>
+              <option value="10" selected>Decimal (10)</option>
+              <option value="16">Hexadecimal (16)</option>
+            </select>
+
+            <label for="output-base">Base de destino</label>
+            <select id="output-base" aria-label="Base de destino">
+              <option value="2">Binário (2)</option>
+              <option value="8">Octal (8)</option>
+              <option value="10" selected>Decimal (10)</option>
+              <option value="16">Hexadecimal (16)</option>
+            </select>
+
+            <label for="user-level">Nível de conhecimento</label>
+            <select id="user-level" aria-label="Nível de conhecimento do usuário">
+              <option value="iniciante">Iniciante</option>
+              <option value="intermediario">Intermediário</option>
+              <option value="avancado">Avançado</option>
+            </select>
+          </fieldset>
+
+          <button id="convert-button" class="primary-button" type="submit">Converter</button>
+        </form>
+
+        <div class="result-panel" aria-live="polite" aria-atomic="true" role="status">
+          <p class="result-label">Resultado:</p>
+          <div id="conversion-result" class="result-value">Nenhuma conversão realizada.</div>
+          <div id="conversion-error" class="error-message" role="alert"></div>
+        </div>
+
+        <section id="step-details" class="passo-a-passo step-details visually-hidden" role="region" aria-live="polite" aria-labelledby="step-title" aria-hidden="true">
+          <h3 id="step-title" class="sr-only">Passo a passo da conversão</h3>
+        </section>
+      </section>
+
+      <section class="card sum-card" aria-labelledby="sum-title">
+        <div class="card-header">
+          <h2 id="sum-title">Somar números em bases diferentes</h2>
+        </div>
+
+        <form id="sum-form" class="grid-form" novalidate>
+          <fieldset class="fieldset-reset">
+            <legend class="sr-only">Inputs de soma</legend>
+
+            <label for="sum-number-1">Número 1</label>
+            <input id="sum-number-1" type="text" inputmode="text" autocomplete="off" placeholder="Ex: 1010" aria-describedby="sum-number-1-help" />
+            <p id="sum-number-1-help" class="sr-only">Digite o primeiro número para a soma.</p>
+
+            <label for="sum-base-1">Base 1</label>
+            <select id="sum-base-1" aria-label="Base do primeiro número">
+              <option value="2">Binário (2)</option>
+              <option value="8">Octal (8)</option>
+              <option value="10" selected>Decimal (10)</option>
+              <option value="16">Hexadecimal (16)</option>
+            </select>
+
+            <label for="sum-number-2">Número 2</label>
+            <input id="sum-number-2" type="text" inputmode="text" autocomplete="off" placeholder="Ex: A" aria-describedby="sum-number-2-help" />
+            <p id="sum-number-2-help" class="sr-only">Digite o segundo número para a soma.</p>
+
+            <label for="sum-base-2">Base 2</label>
+            <select id="sum-base-2" aria-label="Base do segundo número">
+              <option value="2">Binário (2)</option>
+              <option value="8">Octal (8)</option>
+              <option value="10">Decimal (10)</option>
+              <option value="16" selected>Hexadecimal (16)</option>
+            </select>
+
+            <label for="sum-destination-base">Base destino</label>
+            <select id="sum-destination-base" aria-label="Base de destino da soma">
+              <option value="2">Binário (2)</option>
+              <option value="8">Octal (8)</option>
+              <option value="10" selected>Decimal (10)</option>
+              <option value="16">Hexadecimal (16)</option>
+            </select>
+          </fieldset>
+
+          <button id="sum-button" class="secondary-button" type="submit">Calcular soma</button>
+        </form>
+
+        <div class="result-panel" aria-live="polite" aria-atomic="true" role="status">
+          <p class="result-label">Resultado da soma:</p>
+          <div id="sum-result" class="result-value">Nenhuma soma realizada.</div>
+          <div id="sum-error" class="error-message" role="alert"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>BaseCalc • Ferramenta educacional de conversão e operações entre bases numéricas.</p>
+      <p>Desenvolvido como projeto de portfólio.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
